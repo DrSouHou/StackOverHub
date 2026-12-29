@@ -1,5 +1,5 @@
-import React from 'react';
-import { Download, ExternalLink, Monitor } from 'lucide-react';
+import React, { useState } from 'react';
+import { Download, ExternalLink, Monitor, Terminal, Copy, Check } from 'lucide-react';
 
 // Official Windows 11 4-pane logo
 const WindowsLogo: React.FC<{ className?: string }> = ({ className = 'w-9 h-9' }) => (
@@ -102,7 +102,36 @@ const PLATFORMS: PlatformCard[] = [
   },
 ];
 
+const TERMINAL_COMMANDS = [
+  {
+    id: 'windows',
+    label: 'Windows (PowerShell)',
+    command:
+      'Invoke-WebRequest -Uri "https://stackoverhub.pages.dev/downloads/StackOverHub-Setup.exe" -OutFile "$env:TEMP\\StackOverHub-Setup.exe"; Start-Process "$env:TEMP\\StackOverHub-Setup.exe"',
+  },
+  {
+    id: 'macos',
+    label: 'macOS (Terminal)',
+    command:
+      "curl -fsSL https://api.github.com/repos/DrSouHou/StackOverHub/releases/latest | grep -o 'https://[^\"]*\\.dmg' | head -n1 | xargs curl -fL -o ~/Downloads/StackOverHub.dmg && open ~/Downloads/StackOverHub.dmg",
+  },
+  {
+    id: 'linux',
+    label: 'Linux (Terminal)',
+    command:
+      "curl -fsSL https://api.github.com/repos/DrSouHou/StackOverHub/releases/latest | grep -o 'https://[^\"]*\\.AppImage' | head -n1 | xargs curl -fL -o ~/Downloads/StackOverHub.AppImage && chmod +x ~/Downloads/StackOverHub.AppImage && ~/Downloads/StackOverHub.AppImage",
+  },
+];
+
 export const DownloadsView: React.FC = () => {
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const handleCopy = (id: string, text: string) => {
+    navigator.clipboard.writeText(text);
+    setCopiedId(id);
+    setTimeout(() => setCopiedId(null), 1800);
+  };
+
   return (
     <div className="flex-1 bg-canvas p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto w-full select-none space-y-8 pb-16 transition-colors">
       {/* Header */}
@@ -172,6 +201,48 @@ export const DownloadsView: React.FC = () => {
             </div>
           );
         })}
+      </div>
+      {/* Terminal Install Commands (Desktop OS Only) */}
+      <div className="bg-surface border border-muted-ui rounded-card p-5 sm:p-6 shadow-subtle space-y-4">
+        <div className="flex items-center gap-2 pb-3 border-subtle-b">
+          <Terminal className="w-4 h-4 text-ink" />
+          <h2 className="text-xs sm:text-sm font-bold text-ink font-mono uppercase tracking-wider">
+            Install via Terminal
+          </h2>
+        </div>
+
+        <div className="space-y-3">
+          {TERMINAL_COMMANDS.map((item) => (
+            <div key={item.id} className="space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-mono">
+                <span className="font-semibold text-ink">{item.label}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCopy(item.id, item.command)}
+                  className="flex items-center gap-1 px-2 py-0.5 rounded bg-canvas hover:bg-surface-hover border border-muted-ui text-ink transition-colors"
+                >
+                  {copiedId === item.id ? (
+                    <>
+                      <Check className="w-3 h-3 text-accent-success" />
+                      <span className="text-accent-success font-semibold">Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3 h-3" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+              <div className="bg-[#30364F] text-[#F0F0DB] border border-muted-ui rounded-badge px-3.5 py-2.5 font-mono text-[11px] overflow-x-auto select-all whitespace-nowrap">
+                <span className="text-[#ACBAC4] mr-2 select-none">
+                  {item.id === 'windows' ? 'PS>' : '$'}
+                </span>
+                {item.command}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
