@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Mode Palette */
+  --color-canvas: #F0F0DB;
+  --color-canvas-soft: #F5F5E4;
+  --color-canvas-dark: #E7E7CD;
+
+  --color-surface: #E1D9BC;
+  --color-surface-hover: #D8CFB0;
+  --color-surface-subtle: #EAE4CF;
+  --color-surface-elevated: #ECE6D3;
+
+  --color-border: #ACBAC4;
+  --color-border-light: #C2CCD4;
+  --color-border-dark: #93A3AE;
+
+  --color-ink: #30364F;
+  --color-ink-light: rgba(48, 54, 79, 0.85);
+  --color-ink-muted: rgba(48, 54, 79, 0.65);
+  --color-ink-faint: rgba(48, 54, 79, 0.40);
+  --color-ink-dark: #23283B;
+
+  --color-cta-bg: #30364F;
+  --color-cta-text: #F0F0DB;
+  --color-cta-hover: #23283B;
+
+  --color-accent-success-soft: #E6F0EA;
+  --color-accent-warning-soft: #FAF2E6;
+  --color-accent-danger-soft: #FBEAEA;
+}
+
+.dark {
+  /* Dark Mode Palette (Inverted 4-color mapping, zero neon) */
+  --color-canvas: #30364F;
+  --color-canvas-soft: #282D42;
+  --color-canvas-dark: #1E2333;
+
+  /* Elevated surface: #383F5B creates clean card separation against #30364F */
+  --color-surface: #383F5B;
+  --color-surface-hover: #434B6C;
+  --color-surface-subtle: #323953;
+  --color-surface-elevated: #3E4665;
+
+  /* Borders: #ACBAC4 at 25% opacity */
+  --color-border: rgba(172, 186, 196, 0.25);
+  --color-border-light: rgba(172, 186, 196, 0.35);
+  --color-border-dark: rgba(172, 186, 196, 0.15);
+
+  /* Primary text: #F0F0DB, secondary text: #ACBAC4 */
+  --color-ink: #F0F0DB;
+  --color-ink-light: rgba(240, 240, 219, 0.85);
+  --color-ink-muted: #ACBAC4;
+  --color-ink-faint: rgba(172, 186, 196, 0.45);
+  --color-ink-dark: #FFFFFF;
+
+  /* CTA buttons in dark mode: #E1D9BC with #30364F text */
+  --color-cta-bg: #E1D9BC;
+  --color-cta-text: #30364F;
+  --color-cta-hover: #F0F0DB;
+
+  --color-accent-success-soft: rgba(59, 110, 82, 0.25);
+  --color-accent-warning-soft: rgba(184, 125, 59, 0.25);
+  --color-accent-danger-soft: rgba(158, 59, 59, 0.25);
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93A3AE;
+}
+
+/* Clean border utilities using current theme border token */
+.border-subtle {
+  border: 1px solid var(--color-border);
+}
+
+.border-subtle-t {
+  border-top: 1px solid var(--color-border);
+}
+
+.border-subtle-b {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.border-subtle-r {
+  border-right: 1px solid var(--color-border);
+}
+
+.border-subtle-l {
+  border-left: 1px solid var(--color-border);
+}
+
+/* Code & pre styling */
+code, pre {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Clean, isolated landscape certificate printing */
+@media print {
+  @page {
+    size: landscape;
+    margin: 8mm;
+  }
+
+  html,
+  body,
+  .dark {
+    --color-canvas: #F0F0DB !important;
+    --color-surface: #E1D9BC !important;
+    --color-border: #ACBAC4 !important;
+    --color-ink: #30364F !important;
+    --color-ink-muted: rgba(48, 54, 79, 0.72) !important;
+    background: #FFFFFF !important;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #certificate-print-area,
+  #certificate-print-area * {
+    visibility: visible !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #certificate-print-area {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 16mm) !important;
+    max-width: 1050px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  #certificate-print-area .print-hide {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}

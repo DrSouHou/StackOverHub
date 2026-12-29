@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "StackOverHub",
+  "version": "1.0.0",
+  "identifier": "dev.stackoverhub.desktop",
+  "build": {
+    "frontendDist": "../../client/dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "StackOverHub — Technical Learning & Studio IDE",
+        "url": "https://stackoverhub.pages.dev",
+        "width": 1360,
+        "height": 860,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "category": "DeveloperTool",
+    "shortDescription": "Collaborative technical learning, Q&A community & browser IDE",
+    "longDescription": "StackOverHub connects technical Q&A, structured learning paths, live multi-language Studio IDE, collaborative projects, and verifiable skill certificates.",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}
