@@ -61,13 +61,12 @@ const PLATFORMS: PlatformCard[] = [
   {
     id: 'android',
     name: 'Android',
-    subtitle: 'Mobile Companion APK',
+    subtitle: 'Mobile Web App (Installable)',
     version: 'v1.0.0',
-    fileInfo: 'Android Package (.apk) • 1.3 MB',
-    requirements: 'Android 8.0 or later',
-    href: '/downloads/UIB-AI-Tutor.apk',
-    downloadName: 'UIB-AI-Tutor.apk',
-    buttonLabel: 'Download for Android',
+    fileInfo: 'PWA • APK coming via PWABuilder',
+    requirements: 'Android 8.0 or later (Chrome)',
+    href: '#install-pwa',
+    buttonLabel: 'Install StackOverHub App',
     Logo: AndroidLogo,
     logoClass: 'w-9 h-9',
   },
@@ -120,6 +119,29 @@ const TERMINAL_COMMANDS = [
 
 export const DownloadsView: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [installPrompt, setInstallPrompt] = useState<any>(null);
+  const [pwaNotice, setPwaNotice] = useState<string | null>(null);
+
+  React.useEffect(() => {
+    const handler = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e);
+    };
+    window.addEventListener('beforeinstallprompt', handler);
+    return () => window.removeEventListener('beforeinstallprompt', handler);
+  }, []);
+
+  const handleInstallPwa = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      setInstallPrompt(null);
+    } else {
+      setPwaNotice('Open in Chrome on Android and tap Menu (⋮) → "Install app" / "Add to Home screen".');
+      setTimeout(() => setPwaNotice(null), 5000);
+    }
+  };
 
   const handleCopy = (id: string, text: string) => {
     navigator.clipboard.writeText(text);
@@ -184,6 +206,7 @@ export const DownloadsView: React.FC = () => {
                 download={downloadName}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noreferrer' : undefined}
+                onClick={href === '#install-pwa' ? handleInstallPwa : undefined}
                 className="w-full py-2.5 px-4 bg-ink hover:bg-ink-dark text-canvas rounded-badge text-xs font-mono font-semibold flex items-center justify-center gap-2 transition-colors border border-ink shadow-subtle"
               >
                 {isExternal ? (
@@ -193,6 +216,11 @@ export const DownloadsView: React.FC = () => {
                 )}
                 <span>{buttonLabel}</span>
               </a>
+              {id === 'android' && pwaNotice && (
+                <p className="text-[11px] font-mono text-ink-muted text-center mt-2">
+                  {pwaNotice}
+                </p>
+              )}
             </div>
           );
         })}

@@ -1,0 +1,26 @@
+{
+  "name": "StackOverHub — Technical Learning & Studio IDE",
+  "short_name": "StackOverHub",
+  "description": "Collaborative technical learning platform, developer Q&A community, project workspace, and in-browser Studio IDE with verifiable skill certificates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F0F0DB",
+  "theme_color": "#30364F",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    {
+      "src": "/icons/pwa-256.png",
+      "sizes": "256x256",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
