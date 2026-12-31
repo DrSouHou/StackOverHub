@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "dev.pages.stackoverhub.twa",
+        "sha256_cert_fingerprints": ["3F:01:F8:65:2E:B1:33:68:3B:2B:42:4C:EB:B9:04:FE:37:D9:7B:3F:36:72:84:4E:0D:ED:99:29:E9:E7:3E:2B"]
+      }
+    }]
