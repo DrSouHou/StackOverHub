@@ -23,6 +23,7 @@ import { DownloadsView } from './components/downloads/DownloadsView';
 import { ProfileView } from './components/profile/ProfileView';
 import { SettingsView } from './components/settings/SettingsView';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { AgenticCursor } from './components/common/AgenticCursor';
 
 const VIEW_TO_PATH: Record<string, string> = {
   landing: '/',
@@ -290,6 +291,7 @@ export const App: React.FC = () => {
       <ThemeProvider>
         <AuthProvider>
           <StudioProvider>
+            <AgenticCursor />
             <MainLayout />
           </StudioProvider>
         </AuthProvider>

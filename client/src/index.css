@@ -119,6 +119,25 @@ code, pre {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
 }
 
+/* Agentic precision cursor (desktop fine pointers only) */
+@media (pointer: fine) {
+  body.agentic-cursor-active:not(.agentic-cursor-native),
+  body.agentic-cursor-active:not(.agentic-cursor-native) a,
+  body.agentic-cursor-active:not(.agentic-cursor-native) button,
+  body.agentic-cursor-active:not(.agentic-cursor-native) [role='button'] {
+    cursor: none !important;
+  }
+
+  body.agentic-cursor-active input,
+  body.agentic-cursor-active textarea,
+  body.agentic-cursor-active select,
+  body.agentic-cursor-active [contenteditable='true'],
+  body.agentic-cursor-active .monaco-editor,
+  body.agentic-cursor-active .monaco-editor * {
+    cursor: auto !important;
+  }
+}
+
 /* Clean, isolated landscape certificate printing */
 @media print {
   @page {
