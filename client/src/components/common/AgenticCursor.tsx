@@ -36,11 +36,10 @@ export const AgenticCursor: React.FC = () => {
   const [isPressed, setIsPressed] = useState(false);
 
   const pointerRef = useRef<HTMLDivElement | null>(null);
-  const ringRef = useRef<HTMLDivElement | null>(null);
   const chipRef = useRef<HTMLDivElement | null>(null);
 
   const pos = useRef({ x: -100, y: -100 });
-  const ringPos = useRef({ x: -100, y: -100 });
+  const chipPos = useRef({ x: -100, y: -100 });
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -53,18 +52,15 @@ export const AgenticCursor: React.FC = () => {
     document.body.classList.add('agentic-cursor-active');
 
     const updateTransforms = () => {
-      // Smooth spring lerp for the trailing reticle ring
-      ringPos.current.x += (pos.current.x - ringPos.current.x) * 0.2;
-      ringPos.current.y += (pos.current.y - ringPos.current.y) * 0.2;
+      // Smooth spring lerp for the trailing micro-label chip
+      chipPos.current.x += (pos.current.x - chipPos.current.x) * 0.2;
+      chipPos.current.y += (pos.current.y - chipPos.current.y) * 0.2;
 
       if (pointerRef.current) {
         pointerRef.current.style.transform = `translate3d(${pos.current.x}px, ${pos.current.y}px, 0)`;
       }
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate3d(${ringPos.current.x}px, ${ringPos.current.y}px, 0)`;
-      }
       if (chipRef.current) {
-        chipRef.current.style.transform = `translate3d(${ringPos.current.x + 18}px, ${ringPos.current.y + 18}px, 0)`;
+        chipRef.current.style.transform = `translate3d(${chipPos.current.x + 18}px, ${chipPos.current.y + 18}px, 0)`;
       }
 
       rafRef.current = window.requestAnimationFrame(updateTransforms);
@@ -121,24 +117,6 @@ export const AgenticCursor: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[9999] overflow-hidden print:hidden"
     >
-      {/* Trailing editorial reticle ring */}
-      <div
-        ref={ringRef}
-        className={`fixed top-0 left-0 will-change-transform transition-opacity duration-150 ${
-          hidden ? 'opacity-0' : 'opacity-100'
-        }`}
-      >
-        <div
-          className={`-translate-x-1/2 -translate-y-1/2 rounded-full border transition-all duration-150 ${
-            isPressed
-              ? 'w-5 h-5 border-ink bg-ink/15'
-              : mode === 'interactive'
-              ? 'w-9 h-9 border-ink bg-surface/35'
-              : 'w-6 h-6 border-muted-ui bg-transparent'
-          }`}
-        />
-      </div>
-
       {/* Crisp agentic pointer chevron */}
       <div
         ref={pointerRef}
